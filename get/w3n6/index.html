@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Cupunapa: Mindful Solitaire</title>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cupunapa: Mindful Solitaire">
+<meta property="og:description" content="Which way to the cats?">
+<meta property="og:image" content="https://cupunapa.com/images/share-preview.png">
+<link rel="icon" href="/images/icon.png">
+<style>
+@font-face{font-family:Q;src:url(/fonts/quicksand-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;position:relative;background:#FBF3EC;font-family:Q,system-ui,sans-serif;color:#2f2a28;text-align:center;overflow-x:hidden}
+body::before{content:"";position:absolute;inset:0;background:url(/images/get/peach.jpg) center top/cover;opacity:.3;pointer-events:none}
+main{position:relative;max-width:390px;margin:0 auto;padding:0 0 32px}
+.cat{display:block;width:340px;max-width:87%;height:auto;margin:0 auto;mix-blend-mode:multiply}
+h1{font-size:33px;line-height:1.2;margin:8px 20px 10px;text-wrap:balance}
+p{font-size:18px;line-height:1.4;margin:0 24px 35px}
+a{display:flex;align-items:center;justify-content:center;width:300px;max-width:88%;min-height:74px;margin:0 auto 15px;border:26px solid transparent;border-image:url(/images/get/frame.png) 100 fill / 26px stretch;color:inherit;text-decoration:none;font-size:20px;font-weight:700;line-height:1;filter:drop-shadow(0 2px 3px rgba(120,90,60,.18))}
+a::before{content:"";flex:0 0 auto;width:34px;height:30px;margin:-3px 9px -3px 0;background:url(/images/get/paw.png) center/contain no-repeat}
+a:focus-visible{outline:3px solid #9c4a3a;outline-offset:2px}
+small{display:block;font-size:15px;margin-top:38px}
+</style>
+</head>
+<body>
+<main>
+<img class="cat" src="/images/get/cat.webp" width="1020" height="995" alt="A watercolor cat batting at a toy on a string.">
+<h1>Which way to the cats?</h1>
+<p>Pick your phone. The cats will wait.</p>
+<a id="apple" href="https://apps.apple.com/app/id6828329924">App Store</a>
+<a id="play" href="https://play.google.com/store/apps/details?id=com.cupunapa.solitaire">Google Play</a>
+<small>Cupunapa: Mindful Solitaire</small>
+</main>
+<script>
+(function () {
+  // Apple's "provider token" from App Store Connect. While empty, iPhone taps are not labelled.
+  var APPLE_PT = '';
+  // The label is the folder name (/get/abc1/) or /get/?from=abc1. No tracker, nothing stored.
+  var folder = location.pathname.match(/\/get\/([^\/.]+)\/?(?:index\.html)?$/);
+  var from = ((folder && folder[1]) || new URLSearchParams(location.search).get('from') || 'link')
+    .toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'link';
+  var apple = document.getElementById('apple'), play = document.getElementById('play');
+  play.href += '&referrer=' + encodeURIComponent('utm_source=' + from + '&utm_campaign=getlink');
+  if (APPLE_PT) apple.href += '?pt=' + APPLE_PT + '&ct=' + from + '&mt=8';
+  var ua = navigator.userAgent;
+  if (/Android/i.test(ua)) location.replace(play.href);
+  else if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) location.replace(apple.href);
+})();
+</script>
+</body>
+</html>
